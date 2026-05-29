@@ -1,0 +1,190 @@
+:root {
+  --bg-main: #121212;
+  --bg-card: #1e1e1e;
+  --border: #333;
+  --text-main: #ffffff;
+  --text-dim: #aaaaaa;
+  --led-on: #00ff00;
+  --led-off: #3a3a3a;
+  --led-error: #ff3333;
+  --accent: #00e5ff;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+}
+
+.dashboard {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--bg-card);
+  padding: 15px 25px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin-bottom: 25px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.status-group {
+  display: flex;
+  gap: 15px;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #000;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  border: 1px solid var(--border);
+}
+
+/* Indicador LED */
+.led {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--led-off);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.6);
+  transition: all 0.15s ease-in-out;
+}
+
+.led.on {
+  background-color: var(--led-on);
+  box-shadow: 0 0 10px var(--led-on), inset 0 1px 2px rgba(255,255,255,0.4);
+}
+
+.led.error {
+  background-color: var(--led-error);
+  box-shadow: 0 0 10px var(--led-error), inset 0 1px 2px rgba(255,255,255,0.4);
+}
+
+/* Grid Principal */
+.main-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* Cartões (Cards) */
+.card {
+  background-color: var(--bg-card);
+  border-radius: 8px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.card h3 {
+  margin-top: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Painel de Contadores */
+.counters-flex {
+  display: flex;
+  gap: 15px;
+}
+
+.counter-box {
+  flex: 1;
+  background-color: #000;
+  padding: 20px;
+  border-radius: 6px;
+  text-align: center;
+  border: 1px solid #222;
+}
+
+.counter-value {
+  font-size: 3rem;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.counter-label {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+/* Grelha de LEDs */
+.led-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.led-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+/* Botões de Comando */
+.btn-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.btn {
+  background-color: #2a2a2a;
+  color: var(--text-main);
+  border: 1px solid #444;
+  padding: 15px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn:hover {
+  background-color: #3a3a3a;
+  border-color: #666;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn.active-state {
+  background-color: #004d1a;
+  border-color: var(--led-on);
+  color: var(--led-on);
+}

@@ -58,6 +58,13 @@ export default function App() {
       onClick: () => sendCommand('part_type', 32),
     },
     {
+      type_btn: 'toggle',
+      name: 'part_type',
+      label: 'Blue Part Type ',
+      isActive: tags['part_type'] === 16? true : false,
+      onClick: () => sendCommand('part_type', 16),
+    },
+    {
       type_btn: 'textField',
       name: 'quantite_part_type',
       label: 'N Part Type',

@@ -68,7 +68,7 @@ export default function App() {
       type_btn: 'textField',
       name: 'quantite_part_type',
       label: 'N Part Type',
-      isActive: tags['quantite_part_type'] !=0 ? true : false,
+      isActive: false,
       onClick: sendCommand,
     },
   ];
@@ -81,7 +81,7 @@ export default function App() {
           basesProcessed={getCounter('Display_Bases_Counter')}
           lidsProcessed={getCounter('Display_Lids_Counter')}
         />
-
+        {console.log(tags['quantite_part_type'])}
         <SensorPanel title="🟢 Sensores de Bases" sensors={baseSensors} />
         <SensorPanel title="🔵 Sensores de Tampas (Lids)" sensors={lidSensors} />
         

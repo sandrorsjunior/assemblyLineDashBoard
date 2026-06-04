@@ -5,6 +5,7 @@ import Header from './components/Header';
 import CounterPanel from './components/CounterPanel';
 import SensorPanel from './components/SensorPanel';
 import ControlPanel, { ButtonOfCommand } from './components/ControlPanel';
+import ApiForm from './components/ApiForm';
 
 export default function App() {
   const { tags, isConnected, sendCommand } = useTelemetry();
@@ -52,17 +53,17 @@ export default function App() {
     },
     {
       type_btn: 'toggle',
-      name: 'part_type',
+      name: 'part_type_Lids',
       label: 'Green Part Type ',
-      isActive: tags['part_type'] === 32? true : false,
-      onClick: () => sendCommand('part_type', 32),
+      isActive: tags['part_type_Lids'] === 32? true : false,
+      onClick: () => sendCommand('part_type_Lids', 32),
     },
     {
       type_btn: 'toggle',
-      name: 'part_type',
+      name: 'part_type_Bases',
       label: 'Blue Part Type ',
-      isActive: tags['part_type'] === 16? true : false,
-      onClick: () => sendCommand('part_type', 16),
+      isActive: tags['part_type_Bases'] === 16? true : false,
+      onClick: () => sendCommand('part_type_Bases', 16),
     },
     {
       type_btn: 'textField',
@@ -87,6 +88,8 @@ export default function App() {
         
         <ControlPanel btns={btns} />
       </div>
+
+      <ApiForm sendCommand={sendCommand} />
       
     </div>
   );
